@@ -1,0 +1,18 @@
+{
+  "name": "FitVibe — AI Wardrobe & Stylist",
+  "short_name": "FitVibe",
+  "description": "Free digital closet, 12-season colour analysis, Fit Gun scanner, outfit lab, virtual try-on & weekly planner.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#1D1C1A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

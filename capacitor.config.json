@@ -1,0 +1,19 @@
+{
+  "appId": "com.fitvibe.stylist",
+  "appName": "FitVibe",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#FAF8F4",
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "LIGHT",
+      "backgroundColor": "#FAF8F4"
+    }
+  }
+}
