@@ -1,31 +1,42 @@
-# FitVibe — Free AI Wardrobe & Stylist PWA
+# FitVibe — Free AI Wardrobe & Stylist (Web PWA + Native Android APK)
 
-A 100% free, open-source, installable **Progressive Web App (PWA)** replicating the full feature suite of Awtfit — **zero subscriptions, zero Heavy Credits, zero queues**, and fully rebrandable to your own name directly inside **Settings** or [`src/config/brand.js`](src/config/brand.js).
+A 100% free, open-source replica of **Awtfit: AI Wardrobe & Stylist** — **zero subscriptions, zero Heavy Credits, zero queues** — built as both an installable **Progressive Web App (PWA)** and a **native Android APK** powered by **Capacitor**.
 
-## Included Features
-- **Home Hub**: Live weather (Open-Meteo, free & keyless), today's curated outfit, Fit Level & XP journey checklist, daily streak, and wardrobe gap analyzer.
-- **Digital Closet**: Pre-seeded with 18 studio pieces (6 photorealistic studio flat-lays + 12 cohesive wardrobe illustrations), full search/filter/sort, favorites, cost-per-wear calculator, and piece editor.
-- **Upload Digitizer & Cut-Out Tool**: Upload single or pile photos with scanning reveal, real client-side edge-flood-fill background removal (adjustable tolerance slider), dominant hex extraction, and auto-tagging.
-- **The Fit Gun (Gamified Scanner)**: 6 distinct weapons (*Studio Pistol*, *Detail Sniper*, *Spread Shotgun*, *Pulse Rifle*, *Heavy Cannon*, *Orbit 0.5x*) with unique SVG reticles, Web Audio API SFX, recoil animation, 3 hunt challenges (*Quick Raid*, *Capsule Sprint*, *Closet Sweep*), live camera / photo upload / studio rack mode, and haul review carousel.
-- **Style DNA (Colour Analysis)**: Live selfie camera or photo upload analyzed privately on-device for 12-season color profile, undertone, contrast, depth, power colours, neutrals, avoid list, combinations, and **downloadable high-res PNG Style DNA card**.
-- **The Lab**:
-  - **Builder**: Lock/pick pieces across Outerwear, Top, Bottom, Shoes, Watch, Belt (auto-matched to shoe tone), and Eyewear/Cap + AI prompt stylist.
-  - **Swiper Deck**: Drag/swipe right to save/wear, left for next (*Style DNA* or *Shuffle* mode).
-  - **Color Map**: Real color harmony matrix generated from the hex tones in your own closet.
-- **Persona Virtual Try-On & Scenery**: Two-photo avatar setup with 3-second self-timer or sculpted silhouette presets, layered outfit preview, 6 scenery backdrops + custom place prompt, and PNG look snapshot export.
-- **Weekly Planner**: Live 7-day weather forecast, one-tap **Auto-Plan My Week**, custom events, mark-worn wear count/streak tracking, and **Tomorrow's Fit** widget preview.
+Rebrand it to your own name anytime inside **Settings → Your App Name** (or edit [`src/config/brand.js`](src/config/brand.js) and [`capacitor.config.json`](capacitor.config.json)).
+
+## Android-Native Features
+- Native **Android hardware Back button** handling (closes open modals first, then returns to Home)
+- **Dynamic Status Bar** synced to Light Ivory (`#FAF8F4`) and Studio Dark (`#111110`) themes
+- **Haptic Feedback** on taps, saves, and every **Fit Gun** weapon shot
+- **Material-style Bottom Navigation Bar** with centered Fit Gun FAB & slide-up **More** sheet
+- Adaptive launcher icons (`#1D1C1A` espresso + terracotta hanger mark) across all Android densities
+- Optional permissions for **Camera**, **Gallery Upload**, **Location** (Open-Meteo weather), **Vibrate**, and **Internet**
+
+## Core App Features
+- **Home Hub**: Live Open-Meteo weather, today's curated outfit, Fit Level & XP checklist, daily streak, and closet gap analyzer.
+- **Digital Closet**: 18 starter pieces (6 studio flat-lays + 12 cohesive wardrobe illustrations), search/filter/sort, favorites, cost-per-wear, and piece editor.
+- **Upload Digitizer & Cut-Out Tool**: Upload single or pile photos with scan reveal, real client-side flood-fill background removal, dominant hex extraction, and auto-tagging.
+- **The Fit Gun**: 6 distinct weapons (*Studio Pistol*, *Detail Sniper*, *Spread Shotgun*, *Pulse Rifle*, *Heavy Cannon*, *Orbit 0.5x*) with unique reticles, Web Audio SFX, recoil, 3 hunt challenges, live camera / photo upload / studio rack mode, and haul carousel.
+- **Style DNA (Colour Analysis)**: Live selfie/photo 12-season analysis, power colours, neutrals, avoid list, combinations, and downloadable high-res PNG card.
+- **The Lab**: Builder (watch, shoe-matched belt, eyewear/cap, locks, AI prompt stylist), draggable Outfit Swiper, and wardrobe Color Map.
+- **Persona Virtual Try-On & Scenery**: Two-photo avatar builder with self-timer, 6 scenery backdrops + custom place prompt, and PNG snapshot export.
+- **Weekly Planner**: Live 7-day forecast, Auto-Plan My Week, custom events, wear tracking, streak, and Tomorrow's Fit widget preview.
 - **Find & Explore**: Visual dupe scanner across Budget / Mid-Range / Designer tiers with shop links, prompt-to-look generator, and Wishlist.
-- **World / Friends**: Social style feed, follow toggles, shared closets & weekly calendars, and interactive style chat with sendable outfit cards.
-- **Settings**: Instant live app renaming, Light Ivory / Studio Dark themes, city weather search (or GPS), SFX toggle, optional BYO Gemini/OpenAI key for cloud stylist notes, JSON backup export/import, and reset.
+- **World / Friends**: Social style feed, follow toggles, shared closets & calendars, and interactive style chat with sendable outfit cards.
 
-## Run Locally
+## Download / Build the Android APK
+1. **Direct download**: Check the **Releases** tab (or **Actions → Build Android APK**) of this GitHub repository for `FitVibe-debug.apk`.
+2. **Build locally**:
+```bash
+npm install
+npm run build
+npx cap sync android
+cd android && ./gradlew assembleDebug
+```
+Output APK: `android/app/build/outputs/apk/debug/app-debug.apk`
+
+## Run Web / PWA Locally
 ```bash
 npm install
 npm run dev
 ```
-
-## Build & Deploy Free
-```bash
-npm run build
-```
-Deploy `dist/` to **Vercel**, **Netlify**, or **Cloudflare Pages** for free, then open on iPhone/Android and tap **Add to Home Screen** to install as a native-feeling app.

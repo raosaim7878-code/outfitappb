@@ -1,0 +1,5 @@
+package com.fitvibe.stylist;
+
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {}

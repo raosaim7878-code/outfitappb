@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Android build artifacts
+android/local.properties
+android/.gradle
+android/app/build
+android/build
+android/capacitor-cordova-android-plugins/build
+*.apk
+*.aab
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
