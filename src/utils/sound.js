@@ -54,6 +54,7 @@ export function playToggle(on = true) {
 }
 
 export function playSuccess() {
+  hapticSuccess();
   const ctx = getCtx();
   if (!ctx) return;
   const notes = [523.25, 659.25, 783.99];
@@ -95,6 +96,7 @@ function playNoiseBurst(ctx, duration = 0.14, filterFreq = 1200, vol = 0.16) {
 }
 
 export function playWeaponShot(weaponId = 'pistol') {
+  hapticHeavy();
   const ctx = getCtx();
   if (!ctx) return;
   const now = ctx.currentTime;

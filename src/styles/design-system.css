@@ -1319,3 +1319,94 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
     border-radius: 26px 26px 0 0;
   }
 }
+
+/* Native Android WebView & Touch Polish */
+html, body {
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a, .chip, .garment-card, .day-card, .bottom-tab, .sheet-tile {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-header {
+  padding-top: env(safe-area-inset-top);
+  height: calc(var(--topbar-h) + env(safe-area-inset-top));
+}
+
+.android-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(12, 11, 10, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 180ms var(--ease);
+}
+
+.android-sheet {
+  width: 100%;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 28px 28px 0 0;
+  padding: 10px 18px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.22);
+  animation: sheetUp 240ms var(--ease);
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  margin: 0 auto 14px;
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.sheet-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  text-align: left;
+  transition: transform 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.sheet-tile:active {
+  transform: scale(0.97);
+}
+
+.sheet-tile.active {
+  border-color: var(--ink);
+  background: var(--surface-tint);
+}
+
+.sheet-tile strong {
+  font-size: 0.88rem;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.sheet-tile span {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+

@@ -10,6 +10,7 @@ import { loadState, saveState, clearState } from '../utils/storage';
 import { fetchForecast, fallbackForecast } from '../utils/weather';
 import { generateOutfit } from '../utils/stylist';
 import { setSfxEnabled, playSuccess, playTap } from '../utils/sound';
+import { syncStatusBar, registerAndroidBackHandler } from '../utils/native';
 
 const AppContext = createContext(null);
 
@@ -119,12 +120,27 @@ export function AppProvider({ children }) {
     saveState(state);
   }, [state]);
 
-  // Apply theme & title
+  // Apply theme, title & Android status bar
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', state.theme || 'light');
     document.title = `${state.brand?.name || 'FitVibe'} — AI Wardrobe & Stylist`;
     setSfxEnabled(state.sfx !== false);
+    syncStatusBar(state.theme || 'light');
   }, [state.theme, state.brand?.name, state.sfx]);
+
+  // Android hardware back button: close open modals first, then return to Home
+  useEffect(() => {
+    return registerAndroidBackHandler(() => {
+      if (showFitGun) { setShowFitGun(false); return true; }
+      if (showStyleDna) { setShowStyleDna(false); return true; }
+      if (showUpload) { setShowUpload(false); return true; }
+      if (editingGarment) { setEditingGarment(null); return true; }
+      if (showPersonaModal) { setShowPersonaModal(false); return true; }
+      if (showSettings) { setShowSettings(false); return true; }
+      if (activeTab !== 'home') { setActiveTab('home'); return true; }
+      return false;
+    });
+  }, [showFitGun, showStyleDna, showUpload, editingGarment, showPersonaModal, showSettings, activeTab]);
 
   // Fetch live Open-Meteo weather
   useEffect(() => {
